@@ -24,9 +24,10 @@
                 }
             }
             var write = dict.Select(x => new { TagType = x.Key, Count = x.Value }).Distinct().ToList();
+            Console.WriteLine("\n-----------------------------");
             foreach (var x in write)
             {
-                Console.WriteLine($"TagType: {x.TagType}\nCount: {x.Count}");
+                Console.WriteLine($"\nTagType: {x.TagType}\nCount: {x.Count}");
             }
         }
     }

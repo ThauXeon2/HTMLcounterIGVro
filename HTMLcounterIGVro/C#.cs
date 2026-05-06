@@ -24,7 +24,7 @@ namespace HTMLcounterIGVro
                 Extra = "NONE";
             }
             string longest = LongestExtra ? "YES" : "NO";
-            return $"TagType: {TagType}\nExtra: {Extra}\nLongest Subtags?: {longest}";
+            return $"\nTagType: {TagType}\nExtra: {Extra}\nMost Subtags?: {longest}";
         }
     }
 }
