@@ -18,24 +18,31 @@ namespace HTMLcounterIGVro
                     if(line.Contains("<") && line.Contains(">"))
                     {
                         string[] tag = line.Split('<', '>');
-                        if (!tag[1].Contains("/") && !tag[1].Contains("!--"))
-                        {
-                            var tagtype = String.Empty;
-                            var extra = String.Empty;
-                            string[] intag = tag[1].Split(" ");
-                            for (int i = 0; i < intag.Length; i++)
+                            for(int i=1; i<tag.Length; i += 2)
                             {
-                                if (i == 0)
+                                if (!tag[i].Contains("/") && !tag[i].Contains("!--"))
                                 {
-                                    tagtype = intag[i];
+                                var tagtype = String.Empty;
+                                var extra = String.Empty;
+                                string[] intag = tag[i].Split(" ");
+                                    for (int x = 0; x < intag.Length; x++)
+                                    {
+                                        if (x == 0)
+                                        {
+                                            tagtype = intag[x];
+                                        }
+                                        else
+                                        {
+                                            extra += intag[x] + " ";
+                                        }
+                                    }
+                                    list.Add(new C_(tagtype, extra));
                                 }
                                 else
                                 {
-                                    extra += intag[i] + " ";
+                                    continue;
                                 }
                             }
-                            list.Add(new C_(tagtype,extra));
-                        }
                     }
                 }
                 return list;
